@@ -8,7 +8,6 @@ source /usr/share/yunohost/helpers
 ynh_script_progression "Stopping $app's systemd service..."
 
 ynh_systemctl --service=$app --action="stop" --log_path="systemd"
-ynh_app_setting_set_default --key=protect_against_basic_auth_spoofing --value=false
 
 #=================================================
 # ENSURE DOWNWARD COMPATIBILITY
@@ -25,6 +24,7 @@ if ynh_app_upgrading_from_version_before 3.13.1~ynh1; then
     ynh_app_setting_set --key=hash --value=$hash
 
     admin="admin"
+	ynh_app_setting_set --key=admin --value="admin"
 
     ynh_print_warn "Visitors permission to the API has been revoked, cf. pre-upgrade message and app's documentation. A new password has been generated, check admin docs for it"
 else
@@ -35,7 +35,7 @@ if [ -z "${new_password:-}" ]; then
 	ynh_app_setting_set --key=new_password --value=""
 fi
 
-ynh_config_add --template="web.yml" --destination="$install_dir/web.yml"
+ynh_app_setting_set_default --key=protect_against_basic_auth_spoofing --value=false
 
 #=================================================
 # DOWNLOAD, CHECK AND UNPACK SOURCE
@@ -43,6 +43,13 @@ ynh_config_add --template="web.yml" --destination="$install_dir/web.yml"
 ynh_script_progression "Upgrading source files..."
 
 ynh_setup_source --dest_dir="$install_dir"  --keep="prometheus.yml"
+
+#=================================================
+# UPDATE A CONFIG FILE
+#=================================================
+ynh_script_progression "Updating $app's configuration files..."
+
+ynh_config_add --template="web.yml" --destination="$install_dir/web.yml"
 
 #=================================================
 # REAPPLY SYSTEM CONFIGURATIONS
