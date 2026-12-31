@@ -10,6 +10,7 @@ ynh_abort_if_errors
 
 set__new_admin() {
 
+    admin="$new_admin"
     ynh_app_setting_set --key=admin --value="$new_admin"
 
     # save the new setting in the config file
