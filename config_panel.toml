@@ -10,6 +10,13 @@ services = ["__APP__"]
 name.en = "Configure Prometheus options"
 name.fr = "Options de configuration de Prometheus"
 
+[main.options.new_admin]
+ask.en = "Set a new admin"
+ask.fr = "Changer l'administrateur"
+type = "user"
+help.en = "You can easily change the admin of your Prometheus. Just select the desired user."
+help.fr = "Vous pouvez facilement changer l'administrateur de votre Prometheus. Selectionez juste l'utlisateur désiré."
+
 [main.options.new_password]
 ask.en = "Set a new admin password"
 ask.fr = "Changer le mot de passe administrateur"
